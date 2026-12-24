@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивная 3D-демонстрация торгового автомата.">
+  <title>Торговый автомат — 3D Viewer</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#top"><span class="logo">3D</span><span>VENDING MACHINE</span></a>
+    <span class="header-note">3D INTERACTIVE EXPERIENCE</span>
+  </header>
+
+  <main class="container" id="top">
+    <section class="intro">
+      <div class="eyebrow">INTERACTIVE 3D MODEL</div>
+      <h1>Торговый автомат</h1>
+      <p>Трёхмерная модель торгового автомата. Вращайте объект, меняйте ракурс и изучайте основные функциональные элементы.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="viewer-card">
+        <div class="viewer-top"><span class="status"><i></i> 3D-ПРОСМОТР</span><span class="hint">Перетаскивайте модель мышью</span></div>
+        <model-viewer id="viewer" src="./models/object.glb" alt="Трёхмерная модель торгового автомата"
+          camera-controls auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+          shadow-intensity="1" shadow-softness="0.8" exposure="1"
+          camera-orbit="0deg 75deg 3.2m" camera-target="auto auto auto"
+          interaction-prompt="auto" loading="eager">
+          <button class="hotspot" slot="hotspot-showcase" data-position="0m 0m 0m" data-normal="0m 0m 1m" aria-label="Витрина">1</button>
+          <button class="hotspot" slot="hotspot-panel" data-position="0m 0m 0m" data-normal="0m 0m 1m" aria-label="Панель управления">2</button>
+          <button class="hotspot" slot="hotspot-pickup" data-position="0m 0m 0m" data-normal="0m 0m 1m" aria-label="Отделение выдачи">3</button>
+          <div class="loading" slot="progress-bar"><span id="progress-fill"></span></div>
+          <div class="load-error" id="load-error" slot="error">Не удалось загрузить модель. Проверьте models/object.glb.</div>
+        </model-viewer>
+        <div class="controls">
+          <button data-view="front">Спереди</button>
+          <button data-view="side">Сбоку</button>
+          <button data-view="top">Сверху</button>
+          <button id="reset">Сброс</button>
+          <button id="rotate" class="active" aria-pressed="true">Автовращение: вкл.</button>
+        </div>
+      </div>
+
+      <aside class="info-card">
+        <h2>Характеристики</h2>
+        <div class="dimensions"><span>Габариты корпуса</span><strong>100 × 85 × 185 см</strong></div>
+        <h3>Основные элементы</h3>
+        <button class="detail" data-point="showcase"><b>01</b><span><strong>Витрина</strong><small>Демонстрация доступных товаров.</small></span></button>
+        <button class="detail" data-point="panel"><b>02</b><span><strong>Панель управления</strong><small>Выбор и оплата товара.</small></span></button>
+        <button class="detail" data-point="pickup"><b>03</b><span><strong>Отделение выдачи</strong><small>Получение покупки.</small></span></button>
+        <div id="point-info" class="point-info" aria-live="polite">Нажмите на точку модели или выберите элемент из списка.</div>
+        <h3>Цветовая палитра</h3>
+        <div class="palette"><span><i class="red"></i>Красный</span><span><i class="black"></i>Чёрный</span><span><i class="gray"></i>Серый</span></div>
+      </aside>
+    </section>
+
+    <section class="specs">
+      <div class="section-heading"><div><div class="eyebrow">SPECIFICATIONS</div><h2>Размеры элементов</h2></div></div>
+      <div class="spec-grid">
+        <div><span>Основной корпус</span><strong>100 × 85 × 185 см</strong></div>
+        <div><span>Витрина</span><strong>65 × 3 × 120 см</strong></div>
+        <div><span>Внутренние полки</span><strong>60 × 65 × 2 см</strong></div>
+        <div><span>Расстояние между полками</span><strong>20 см</strong></div>
+        <div><span>Панель управления</span><strong>25 × 3 × 50 см</strong></div>
+        <div><span>Отделение выдачи</span><strong>60 × 8 × 25 см</strong></div>
+      </div>
+    </section>
+
+      </main>
+  <footer>VENDING MACHINE <span>·</span> ИНТЕРАКТИВНАЯ 3D-МОДЕЛЬ</footer>
+</body>
+</html>
